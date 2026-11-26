@@ -1,17 +1,16 @@
 {{--
     Minisito del ristorante (`/{lang}/restaurants/{slug}`): hero, orari, contatti, CTA.
-    Blocco CMS renderizzato dentro <x-page> (layout gia' applicato dal guscio Folio):
-    niente @extends, niente layout annidati, niente componenti header/footer.
-    Header/footer "microsito ristorante" sono gestiti dai componenti section.
-    Dati: $item risolto da ResolvePageAction oppure slug0 dalla rotta;
-    contatti/orari da GetRestaurantProfileAction (tenant columns + settings.opening_hours).
+    JSON-LD Restaurant in body per local SEO.
 --}}
 @php
     $restaurant = $item ?? app(\Modules\Restaurant\Actions\Menu\FindPublicRestaurantAction::class)->execute((string) request()->route('slug0', ''));
     $profile = app(\Modules\Restaurant\Actions\Profile\GetRestaurantProfileAction::class)->execute($restaurant);
     $restaurantSlug = (string) $restaurant->getAttribute('slug');
     $days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+    $canonical = request()->url();
+    $restaurantLd = app(\Modules\Restaurant\Actions\Seo\BuildRestaurantStructuredDataAction::class)->toJson($restaurant, $canonical);
 @endphp
+<script type="application/ld+json">{!! $restaurantLd !!}</script>
 <section class="section restaurant-home">
     <div class="container">
         <header class="menu-hero">

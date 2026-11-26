@@ -2,6 +2,7 @@
     Menu pubblico del ristorante, raggiunto da rotta container (`/{container0}/{slug0}`).
     `?senza[]=gluten&senza[]=milk` esclude allergeni; `?dieta[]=vegan&dieta[]=kosher`
     applica filtri inclusivi. Dati da Actions del modulo Restaurant; vista solo presentazione.
+    JSON-LD Restaurant+Menu in body (valido per Google; head gestito da x-cms::head).
 --}}
 @php
     $restaurantSlug = (string) request()->route('slug0', '');
@@ -17,7 +18,12 @@
     $dishCount = array_sum(array_map(static fn ($section) => count($section['dishes']), $menu));
     $activeFilters = array_merge($excluded, $diets);
     $filterAction = request()->url();
+    $canonical = request()->url();
+    $restaurantLd = app(\Modules\Restaurant\Actions\Seo\BuildRestaurantStructuredDataAction::class)->toJson($restaurantModel, $canonical);
+    $menuLd = app(\Modules\Restaurant\Actions\Seo\BuildRestaurantMenuStructuredDataAction::class)->toJson($restaurantModel, $canonical);
 @endphp
+<script type="application/ld+json">{!! $restaurantLd !!}</script>
+<script type="application/ld+json">{!! $menuLd !!}</script>
 <section class="section menu-page">
     <div class="container">
         <header class="menu-hero">
