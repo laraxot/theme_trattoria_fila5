@@ -15,7 +15,6 @@ Le pagine Folio del tema espongono quattro superfici responsive:
 - `/prenota` raccoglie i campi di `Reservation` (`customer_name`, `phone`, `email`, `party_size`, `reservation_date`, `reservation_time`, `notes`);
 - `/ordine` sceglie `Order.order_type` (`dine_in`, `takeaway`, `delivery`) e passa coperti e tavolo al menu.
 
-<<<<<<< .merge_file_5YtKg3
 Il tema non ha pagine Folio dedicate per questi flussi: tutto passa dalle pagine generiche
 `resources/views/pages/[container0]/...` che risolvono una pagina CMS (`ResolvePageAction`) e ne
 rendono i blocchi. Logica e dati: Action del modulo Restaurant, mai controller o route nel modulo.
@@ -116,6 +115,4 @@ Mai `url()` o percorsi hardcoded. Vedere [navigation-integration.md](navigation-
 - Se aggiungi un campo form: aggiorna questo contratto + lang + template +
   navigation-integration.md.
 - Se modifichi un modello Restaurant: sincronizza qui i campi usati.
-=======
 Le form hanno gli attributi `data-contract="restaurant.reservations.create"` e `data-contract="restaurant.orders.create"`. Il collegamento applicativo deve essere fatto tramite route Folio/Volt e Action del modulo Restaurant; il tema non duplica modelli né logica di dominio. La prenotazione usa lo stato iniziale `confirmed` previsto da `ReservationStatusEnum`.
->>>>>>> .merge_file_q3M4L0
