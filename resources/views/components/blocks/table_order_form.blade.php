@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Number;
 use Illuminate\Support\Str;
-use InvalidArgumentException;
 use Livewire\Attributes\Locked;
 use Livewire\Volt\Component;
 use Modules\Restaurant\Actions\Menu\FindPublicRestaurantAction;
