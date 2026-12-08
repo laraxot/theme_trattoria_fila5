@@ -33,7 +33,7 @@ new class extends Component {
             <h1>{{ __('pub_theme::auth.confirm.title') }}</h1>
             <p class="lead">{{ __('pub_theme::auth.confirm.lead') }}</p>
 
-            @volt('auth.password.confirm')
+            @volt('trattoria.auth.password.confirm')
                 <form wire:submit="confirm" class="form-card form-grid" novalidate>
                     <div class="field">
                         <label for="password">{{ __('pub_theme::auth.fields.password') }}</label>

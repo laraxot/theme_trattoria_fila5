@@ -39,7 +39,7 @@ new class extends Component {
             <h1>{{ __('pub_theme::auth.verify.title') }}</h1>
             <p class="lead">{{ __('pub_theme::auth.verify.lead') }}</p>
 
-            @volt('auth.verify')
+            @volt('trattoria.auth.verify')
                 <div class="form-card form-grid">
                     @if ($resent)
                         <p class="alert alert--success" role="status">{{ __('pub_theme::auth.verify.resent') }}</p>

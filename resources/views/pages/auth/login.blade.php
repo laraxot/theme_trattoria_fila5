@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Validate;
 use Livewire\Volt\Component;
@@ -60,7 +59,7 @@ new class extends Component {
             <h1>{{ __('pub_theme::auth.login.title') }}</h1>
             <p class="lead">{{ __('pub_theme::auth.login.lead') }}</p>
 
-            @volt('auth.login')
+            @volt('trattoria.auth.login')
                 <form wire:submit="authenticate" class="form-card form-grid" novalidate>
                     <div class="field">
                         <label for="email">{{ __('pub_theme::auth.fields.email') }}</label>
@@ -78,9 +77,7 @@ new class extends Component {
                     </label>
                     <button type="submit" class="button button--primary" wire:loading.attr="disabled">{{ __('pub_theme::auth.login.submit') }}</button>
                     <p class="auth__links">
-                        @if (Route::has('password.request'))
-                            <a href="{{ route('password.request') }}">{{ __('pub_theme::auth.login.forgot') }}</a>
-                        @endif
+                        <a href="{{ route('password.request') }}">{{ __('pub_theme::auth.login.forgot') }}</a>
                         <a href="{{ route('register') }}">{{ __('pub_theme::auth.login.register') }}</a>
                     </p>
                 </form>
