@@ -1,8 +1,19 @@
 {
-    "name": "Trattoria",
+    "name": "laraxot/theme_trattoria_fila5",
     "alias": "trattoria",
-    "description": "Tema responsive Trattoria per camerieri e clienti: ordini mobili, prenotazioni tavoli, asporto e servizio tavolo. Palette calda italiana con Tailwind v4.",
-    "keywords": ["trattoria", "theme", "responsive", "mobile", "waiter", "reservation"],
+    "description": "Tema responsive Trattoria per camerieri e clienti: ordini mobili, prenotazioni tavoli, asporto e servizio al tavolo, con palette calda italiana e Tailwind CSS v4.",
+    "keywords": [
+        "laravel",
+        "php",
+        "blade",
+        "tailwindcss",
+        "vite",
+        "theme",
+        "restaurant",
+        "responsive-design",
+        "table-booking",
+        "food-ordering"
+    ],
     "version": "1.0.0",
     "author": "opencode",
     "license": "MIT",
@@ -14,5 +25,6 @@
         "psr-4": {
             "Themes\\Trattoria\\": "src/"
         }
-    }
+    },
+    "homepage": "https://github.com/laraxot/theme_trattoria_fila5"
 }
