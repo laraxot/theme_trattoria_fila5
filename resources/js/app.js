@@ -20,6 +20,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
 
+    // Mobile visitors may tap outside the open menu. Keep the menu state and
+    // aria-expanded synchronized; Escape still returns focus to the toggle.
+    document.addEventListener('pointerdown', (event) => {
+        if (!menu.classList.contains('is-open')) return;
+        const target = event.target;
+        if (target instanceof Node && !toggle.contains(target) && !menu.contains(target)) {
+            setOpen(false);
+        }
+    });
+
     document.addEventListener('keydown', (event) => {
         if (event.key !== 'Escape' || !menu.classList.contains('is-open')) return;
         setOpen(false);
