@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\ViewErrorBag;
 use Illuminate\View\ComponentAttributeBag;
 use Modules\Restaurant\Tests\Support\PublicThemeTestCase;
 
@@ -18,6 +19,7 @@ function renderTrattoriaUi(string $component, array $data = [], array $attribute
 {
     return view('pub_theme::components.ui.'.$component, $data + [
         'slot' => new HtmlString('Test action'),
+        'errors' => new ViewErrorBag(),
         'attributes' => new ComponentAttributeBag($attributes),
     ])->render();
 }
