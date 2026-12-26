@@ -12,7 +12,7 @@ uses(PublicThemeTestCase::class);
  * Native Blade rendering with real component attributes, not source-text
  * assertions. Guards security and accessibility contracts of Trattoria UI.
  *
- * @param array<string, mixed> $data
+ * @param  array<string, mixed>  $data
  */
 function renderTrattoriaUi(string $component, array $data = [], array $attributes = []): string
 {
